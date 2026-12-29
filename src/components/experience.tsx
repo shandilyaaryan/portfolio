@@ -7,17 +7,24 @@ import { YearChart, type Week } from "./year-chart";
 type Day = { date: string; count: number };
 
 async function getDays(): Promise<Day[]> {
-  try {
-    const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${USER.username}?y=last`, {
-      next: { revalidate: 86400 },
-    });
-    if (!res.ok) return [];
-    const data = await res.json();
-    return data.contributions ?? [];
-  } catch {
-    // The page still works without the chart
-    return [];
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${USER.username}?y=last`, {
+        next: { revalidate: 86400 },
+        signal: AbortSignal.timeout(6000),
+      });
+      const data = res.ok ? await res.json() : null;
+      if (data?.contributions?.length) return data.contributions;
+    } catch {
+      // Timed out or offline, so try again
+    }
   }
+  // On the live site, failing a refresh makes Next.js keep serving the last good page
+  if (process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build") {
+    throw new Error("GitHub contributions are unavailable");
+  }
+  // During a build, the page still works without the chart
+  return [];
 }
 
 function toWeeks(days: Day[]): Week[] {
