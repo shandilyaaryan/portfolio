@@ -15,16 +15,29 @@ function Story({ project }: { project: Project }) {
         ))}
       </ul>
       <p className="mt-4 text-[14.5px] text-faint">{project.skills.join(", ")}</p>
-      <a
-        href={project.link}
-        target="_blank"
-        rel="noopener"
-        aria-label={`Read the ${project.title} code on GitHub`}
-        className="textlink mt-2 inline-flex min-h-11 items-center gap-1 font-medium"
-      >
-        Read the code
-        <ArrowUpRightIcon size={16} aria-hidden />
-      </a>
+      <div className="mt-2 flex flex-wrap gap-x-6">
+        {project.live && (
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noopener"
+            className="textlink inline-flex min-h-11 items-center gap-1 font-medium"
+          >
+            Open the app, with sign-in
+            <ArrowUpRightIcon size={16} aria-hidden />
+          </a>
+        )}
+        <a
+          href={project.link}
+          target="_blank"
+          rel="noopener"
+          aria-label={`Read the ${project.title} code on GitHub`}
+          className="textlink inline-flex min-h-11 items-center gap-1 font-medium"
+        >
+          Read the code
+          <ArrowUpRightIcon size={16} aria-hidden />
+        </a>
+      </div>
     </div>
   );
 }

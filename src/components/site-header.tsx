@@ -6,9 +6,8 @@ import { Logo } from "@/components/logo";
 import { USER } from "@/data/user";
 
 const LINKS = [
-  { label: "Work", href: "#work" },
   { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
+  { label: "Work", href: "#experience" },
 ];
 
 export function SiteHeader() {

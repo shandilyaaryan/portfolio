@@ -2,6 +2,8 @@ export type Project = {
   id: string;
   title: string;
   link: string;
+  /** Deployed app, if there is one */
+  live?: string;
   description: string;
   points: string[];
   skills: string[];
@@ -12,6 +14,7 @@ export const PROJECTS: Record<"collabwrite" | "payments" | "camp", Project> = {
     id: "collabwrite",
     title: "Collabwrite",
     link: "https://github.com/shandilyaaryan/collabwrite",
+    live: "https://collab-write-rho.vercel.app",
     description:
       "A document editor several people can write in at once, with live cursors and comments anchored to the text.",
     points: ["Documents stored and searched in Convex", "Presence and shared editing through Liveblocks"],

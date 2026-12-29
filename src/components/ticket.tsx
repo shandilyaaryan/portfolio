@@ -25,97 +25,99 @@ type Example = {
 
 const EXAMPLES: Example[] = [
   {
-    tab: "Arrivals",
+    tab: "Changes",
     ticket: "GL-12",
-    title: "Let staff check guests in",
-    doneWhen: ["Staff can check in a guest", "The arrival is saved", "The guest page updates"],
-    result: "One tap, and it’s saved.",
-    screen: { title: "Elena Brandt", before: "Table 1", after: "Table 1", action: "Check in", done: "Here" },
+    title: "Approve a change order",
+    doneWhen: ["A manager can approve it", "The contract total updates", "The new total shows on screen"],
+    result: "Approve it, and the total follows.",
+    screen: {
+      title: "Extra lighting, $1,200",
+      before: "Change order 7",
+      after: "Contract total is now $25,200",
+      action: "Approve",
+      done: "Approved",
+    },
     call: {
-      before: { line: "POST /guests/noor/arrive", status: "200 OK" },
-      after: { line: "POST /guests/elena/arrive", status: "200 OK" },
+      before: { line: "GET /changes/7", status: "200 OK" },
+      after: { line: "POST /changes/7/approve", status: "200 OK" },
     },
     table: {
-      name: "guests",
+      name: "contract",
       before: [
-        { key: "Noor", value: "here" },
-        { key: "Elena", value: "waiting" },
-        { key: "Tomás", value: "waiting" },
+        { key: "Original", value: "$24,000" },
+        { key: "Changes", value: "$0" },
+        { key: "Total", value: "$24,000" },
       ],
       after: [
-        { key: "Noor", value: "here" },
-        { key: "Elena", value: "here" },
-        { key: "Tomás", value: "waiting" },
+        { key: "Original", value: "$24,000" },
+        { key: "Changes", value: "$1,200" },
+        { key: "Total", value: "$25,200" },
       ],
     },
   },
   {
-    tab: "Tables",
+    tab: "Purchasing",
     ticket: "GL-15",
-    title: "Stop double bookings",
-    doneWhen: [
-      "A second booking is refused",
-      "The first booking stays as it was",
-      "The person booking sees why",
-    ],
-    result: "The second booking is refused.",
+    title: "Block duplicate orders",
+    doneWhen: ["A second order is refused", "The first order stays as it was", "The buyer sees why"],
+    result: "Nothing gets ordered twice.",
     screen: {
-      title: "Table 4 for Jonas",
-      before: "Tonight, 8:00",
-      after: "Noor has it. Table 5 is free.",
-      action: "Book",
-      done: "Taken",
+      title: "Stage hire, $3,400",
+      before: "Ready to order",
+      after: "Noor already sent order 112",
+      action: "Send order",
+      done: "Refused",
     },
     call: {
-      before: { line: "POST /tables/4/book", status: "201 Created" },
-      after: { line: "POST /tables/4/book", status: "409 Conflict", refused: true },
+      before: { line: "GET /requests/stage", status: "200 OK" },
+      after: { line: "POST /orders", status: "409 Conflict", refused: true },
     },
     table: {
-      name: "bookings, one per table",
+      name: "orders, one per request",
       before: [
-        { key: "Table 3", value: "Grace" },
-        { key: "Table 4", value: "Noor" },
-        { key: "Table 5", value: "free" },
+        { key: "Lighting", value: "111" },
+        { key: "Stage hire", value: "112" },
+        { key: "Catering", value: "none" },
       ],
       after: [
-        { key: "Table 3", value: "Grace" },
-        { key: "Table 4", value: "Noor" },
-        { key: "Table 5", value: "free" },
+        { key: "Lighting", value: "111" },
+        { key: "Stage hire", value: "112" },
+        { key: "Catering", value: "none" },
       ],
     },
   },
   {
-    tab: "Kitchen",
+    tab: "Invoicing",
     ticket: "GL-19",
-    title: "Show a live guest count",
+    title: "Invoice a finished stage",
     doneWhen: [
-      "A new guest can be added",
-      "The count comes from the guest list",
-      "The total updates on its own",
+      "A finished stage can be invoiced",
+      "It’s marked as invoiced",
+      "The invoice number shows on screen",
     ],
-    result: "The total keeps itself right.",
+    result: "Finish a stage, and bill it.",
     screen: {
-      title: "16 guests tonight",
-      before: "Mei just called, table for 2",
-      after: "Mei is on the list",
-      action: "Add Mei",
-      done: "Added",
+      title: "Setup, $8,000",
+      before: "Finished, not invoiced yet",
+      after: "Invoice 31 is ready to send",
+      action: "Create invoice",
+      done: "Created",
     },
     call: {
-      before: { line: "GET /tonight", status: "200 OK" },
-      after: { line: "POST /guests", status: "201 Created" },
+      before: { line: "GET /stages/setup", status: "200 OK" },
+      after: { line: "POST /invoices", status: "201 Created" },
     },
     table: {
-      name: "guests by time",
+      name: "stages",
       before: [
-        { key: "7:00", value: "6" },
-        { key: "7:30", value: "5" },
-        { key: "8:00", value: "5" },
+        { key: "Deposit", value: "paid" },
+        { key: "Setup", value: "finished" },
+        { key: "Show day", value: "planned" },
       ],
       after: [
-        { key: "7:00", value: "6" },
-        { key: "7:30", value: "5" },
-        { key: "8:00", value: "7" },
+        { key: "Deposit", value: "paid" },
+        { key: "Setup", value: "invoiced" },
+        { key: "Show day", value: "planned" },
       ],
     },
   },
@@ -136,9 +138,7 @@ function Stack({ example, step, onPress }: { example: Example; step: number; onP
         <p className="ps-layer">Screen</p>
         <div className="flex items-center justify-between gap-4" aria-live="polite">
           <div className="min-w-0">
-            <p className="text-[18px] font-semibold tracking-tight">
-              {done && example.tab === "Kitchen" ? "18 guests tonight" : screen.title}
-            </p>
+            <p className="text-[18px] font-semibold tracking-tight">{screen.title}</p>
             <p className="text-[15px] text-soft">{done ? screen.after : screen.before}</p>
           </div>
           {done ? (
@@ -235,7 +235,7 @@ export function Ticket() {
   const scale = useTransform(scrollY, [0, 420], [0.96, 1]);
 
   return (
-    <section id="work" className="wrap pt-6" aria-labelledby="work-title">
+    <section id="tickets" className="wrap pt-6" aria-labelledby="work-title">
       <div className="hero-window" style={{ perspective: 1500 }}>
         <motion.div
           className="ps-window"
