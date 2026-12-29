@@ -1,44 +1,32 @@
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Pixelify_Sans } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import { ThemeProvider } from "next-themes";
-import { Navbar } from "@/components/Navbar";
-import { SiteFooter } from "@/components/site-footer";
-import { ScrollToTop } from "@/components/scroll-to-top";
-
+import { SiteHeader } from "@/components/site-header";
+import { USER } from "@/data/user";
 import "./globals.css";
 
-const pixelifySans = Pixelify_Sans({
-  variable: "--font-pixelify",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
+const sans = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona", display: "swap" });
+
+const title = "Aryan Shandilya, Full-Stack Engineer";
+const description =
+  "Full-stack engineer at Dataring, where I built a CRM and an ERP from the ground up. Try three projects right on the page.";
 
 export const metadata: Metadata = {
-  title: "Aryan Shandilya — Software Engineer",
-  description: "Portfolio of Aryan Shandilya, Software Engineer at Dataring.",
+  metadataBase: new URL(USER.website),
+  title,
+  description,
+  openGraph: { title, description, url: "/", type: "website" },
+  twitter: { card: "summary_large_image", creator: "@shandilyaaryan7" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable} ${pixelifySans.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${sans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="class" defaultTheme="dark" disableTransitionOnChange>
-          <div className="max-w-screen overflow-x-hidden px-2">
-            <Navbar />
-            {children}
-          </div>
-          <SiteFooter />
-          <ScrollToTop />
+          <SiteHeader />
+          {children}
         </ThemeProvider>
       </body>
     </html>

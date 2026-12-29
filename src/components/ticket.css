@@ -1,0 +1,244 @@
+/* An outer frame and an inner screen, so the window has thickness */
+.ps-window {
+  border: 1px solid var(--line);
+  border-top-color: var(--edge);
+  border-radius: 28px;
+  padding: 7px;
+  background: linear-gradient(
+    color-mix(in oklab, var(--ink) 13%, var(--bg)),
+    color-mix(in oklab, var(--ink) 4%, var(--bg)) 40%
+  );
+  box-shadow: var(--shade);
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+/* Left is the ticket, right is the feature */
+.ps-screen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: clip;
+  border-radius: 21px;
+  background: var(--surface);
+}
+.ps-half {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  padding: 38px 28px 40px;
+}
+html:not(.dark) .ps-half:not(.ps-after) {
+  background: oklch(0.915 0.008 245);
+}
+.ps-after {
+  background: linear-gradient(160deg, oklch(0.9 0.05 225), oklch(0.775 0.092 238));
+  color: var(--on-fill);
+}
+
+.ps-say {
+  width: min(400px, 100%);
+  font-size: 25px;
+  font-stretch: 106%;
+  font-weight: 540;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+}
+.ps-say span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 15px;
+  font-stretch: 100%;
+  font-weight: 450;
+  letter-spacing: 0;
+  opacity: 0.8;
+}
+
+/* One request running down through the layers */
+.ps-stack {
+  display: grid;
+  width: min(400px, 100%);
+  gap: 18px;
+}
+.ps-stack > li {
+  position: relative;
+  border-radius: 16px;
+  padding: 14px 18px 17px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 18px 36px -18px oklch(0.2 0.03 245 / 0.4);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 260ms;
+}
+.ps-stack > li[data-lit="true"] {
+  outline-color: var(--on-fill);
+}
+.ps-stack > li + li::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 28px;
+  width: 2px;
+  height: 18px;
+  background: var(--on-fill);
+}
+.ps-layer {
+  margin-bottom: 5px;
+  color: var(--soft);
+  font-size: 14px;
+}
+.ps-layer span {
+  float: right;
+}
+.ps-done {
+  display: flex;
+  min-height: 44px;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  font-weight: 560;
+}
+.ps-code {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 14.5px;
+}
+.ps-code div {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  margin-inline: -8px;
+  border-radius: 0;
+  padding: 5px 8px;
+  transition: background 300ms;
+}
+.ps-code div:first-child {
+  border-top: 0;
+}
+.ps-code div[data-changed="true"] {
+  background: var(--fill);
+}
+
+.ps-ticket {
+  width: min(400px, 100%);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 20px 12px;
+  background: var(--raised);
+}
+html:not(.dark) .ps-ticket {
+  background: var(--surface);
+}
+.ps-status {
+  border-radius: 7px;
+  padding: 3px 10px;
+  background: color-mix(in oklab, var(--ink) 9%, transparent);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 520;
+  transition: background 300ms, color 300ms;
+}
+.ps-status[data-done="true"] {
+  background: var(--fill);
+  color: var(--on-fill);
+}
+.ps-ticket li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.ps-ticket li + li {
+  border-top: 1px solid var(--line);
+}
+.ps-ticket i {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  place-items: center;
+  border: 1.5px solid var(--faint);
+  border-radius: 7px;
+  color: transparent;
+  transition: background 260ms, border-color 260ms, color 260ms;
+}
+.ps-ticket li[data-met="true"] i {
+  border-color: transparent;
+  background: var(--fill);
+  color: var(--on-fill);
+}
+
+.ps-tab {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 16px;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 520;
+  transition: background 160ms, color 160ms, border-color 160ms;
+}
+.ps-tab:hover {
+  border-color: var(--faint);
+  color: var(--ink);
+}
+.ps-tab[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--raised);
+  color: var(--ink);
+}
+html:not(.dark) .ps-tab[aria-pressed="true"] {
+  background: oklch(0.9 0.01 245);
+}
+
+/* The answer wipes in just after the ticket */
+@media (prefers-reduced-motion: no-preference) {
+  .ps-after {
+    animation: ps-wipe 900ms 250ms backwards var(--ease-out);
+  }
+  .ps-half > * {
+    animation: ps-rise 700ms backwards var(--ease-out);
+  }
+  .ps-after > * {
+    animation-delay: 380ms;
+  }
+}
+@keyframes ps-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes ps-rise {
+  from {
+    transform: translateY(26px);
+  }
+}
+
+/* Phones: ticket on top, feature below */
+@media (max-width: 639px) {
+  .ps-window {
+    border-radius: 24px;
+    padding: 5px;
+  }
+  .ps-screen {
+    grid-template-columns: 1fr;
+    border-radius: 19px;
+  }
+  .ps-half {
+    gap: 18px;
+    padding: 22px 18px 24px;
+  }
+  .ps-say {
+    font-size: 22px;
+  }
+  .ps-stack > li {
+    padding: 12px 15px 14px;
+  }
+}

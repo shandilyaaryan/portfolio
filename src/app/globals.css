@@ -3,83 +3,315 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-muted: var(--accent-muted);
+  --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-info: var(--info);
-  --color-success: var(--success);
-  --color-ring: var(--ring);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-bad: var(--bad);
 
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-mona);
   --font-mono: var(--font-geist-mono);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@utility screen-line-top {
-  @apply relative before:absolute before:top-0 before:-left-[100vw] before:-z-1 before:h-px before:w-[200vw] before:bg-line;
-}
-
-@utility screen-line-bottom {
-  @apply relative after:absolute after:bottom-0 after:-left-[100vw] after:-z-1 after:h-px after:w-[200vw] after:bg-line;
-}
-
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --border: oklch(0.92 0.004 286.32);
-  --line: color-mix(in oklab, var(--border) 64%, var(--background));
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-muted: color-mix(in oklab, var(--accent) 50%, transparent);
-  --surface: oklch(0.985 0 0);
-  --info: oklch(0.67 0.17 244.98);
-  --success: oklch(0.723 0.219 149.579);
-  --ring: oklch(0.705 0.015 286.067);
+:root,
+.paper {
+  color-scheme: light;
+  --bg: oklch(0.968 0.003 250);
+  --surface: oklch(1 0 0);
+  --raised: oklch(0.982 0.002 250);
+  --line: oklch(0.25 0.02 255 / 0.13);
+  --edge: oklch(1 0 0);
+  --ink: oklch(0.21 0.012 255);
+  --soft: oklch(0.42 0.012 255);
+  --faint: oklch(0.51 0.012 255);
+  --accent: oklch(0.5 0.115 240);
+  --accent-fill: oklch(0.91 0.04 235);
+  --fill: oklch(0.835 0.075 231);
+  --on-fill: oklch(0.2 0.03 245);
+  --bad: oklch(0.53 0.18 28);
+  --bad-fill: oklch(0.92 0.045 28);
+  --shade: 0 1px 2px oklch(0.25 0.03 255 / 0.06), 0 28px 56px -20px oklch(0.25 0.03 255 / 0.22);
 }
 
 .dark {
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --border: oklch(0.274 0.006 286.033);
-  --line: color-mix(in oklab, var(--border) 64%, var(--background));
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-muted: color-mix(in oklab, var(--accent) 20%, transparent);
-  --surface: oklch(0.21 0.006 285.885);
-  --info: oklch(0.67 0.17 244.98);
-  --success: oklch(0.723 0.219 149.579);
-  --ring: oklch(0.552 0.016 285.938);
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+  color-scheme: dark;
+  --bg: oklch(0.135 0.003 255);
+  --surface: oklch(0.182 0.004 255);
+  --raised: oklch(0.232 0.005 255);
+  --line: oklch(1 0 0 / 0.095);
+  --edge: oklch(1 0 0 / 0.15);
+  --ink: oklch(0.965 0.003 250);
+  --soft: oklch(0.77 0.008 250);
+  --faint: oklch(0.65 0.01 250);
+  --accent: oklch(0.82 0.085 230);
+  --accent-fill: oklch(0.335 0.045 235);
+  --fill: oklch(0.82 0.085 230);
+  --on-fill: oklch(0.2 0.03 245);
+  --bad: oklch(0.76 0.13 30);
+  --bad-fill: oklch(0.36 0.08 28);
+  --shade: 0 2px 4px oklch(0 0 0 / 0.3), 0 40px 80px -24px oklch(0 0 0 / 0.75);
 }
 
 html {
-  scroll-behavior: smooth;
+  background: var(--bg);
+  scroll-padding-top: 88px;
+  scrollbar-color: var(--faint) transparent;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mona), sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--accent);
+  color: var(--bg);
 }
 
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--background); }
-::-webkit-scrollbar-thumb { background: var(--border); }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+@utility wrap {
+  width: min(1240px, 100% - 40px);
+  margin-inline: auto;
+}
+
+/* A lit panel: hairline edge, brighter along the top where the light lands. */
+@utility panel {
+  border: 1px solid var(--line);
+  border-top-color: var(--edge);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shade);
+}
+
+/* A large tile a project sits in */
+@utility tile {
+  border: 1px solid var(--line);
+  border-top-color: var(--edge);
+  border-radius: 28px;
+  background: linear-gradient(var(--raised), var(--surface) 45%);
+  box-shadow: var(--shade);
+}
+
+/* The one bright material on the page. It always carries dark text. */
+.ice {
+  --soft: oklch(0.33 0.035 245);
+  --faint: oklch(0.38 0.035 245);
+  --accent: oklch(0.43 0.115 245);
+  --line: oklch(0.25 0.05 245 / 0.2);
+  border-radius: 28px;
+  background:
+    radial-gradient(90% 120% at 18% -10%, oklch(0.955 0.025 220), transparent 60%),
+    linear-gradient(160deg, oklch(0.87 0.062 228), oklch(0.775 0.092 238));
+  color: var(--ink);
+}
+
+@layer components {
+  .display {
+    font-size: clamp(2.3rem, 5.6vw, 5rem);
+    font-stretch: 112%;
+    font-weight: 540;
+    line-height: 1.02;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+  }
+
+  .title {
+    font-size: clamp(2rem, 4.3vw, 3.75rem);
+    font-stretch: 112%;
+    font-weight: 540;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .heading {
+    font-size: clamp(1.6rem, 2.3vw, 2rem);
+    font-stretch: 108%;
+    font-weight: 560;
+    line-height: 1.15;
+    letter-spacing: -0.022em;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0 18px;
+    background: var(--raised);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 520;
+    white-space: nowrap;
+    transition: background 160ms, border-color 160ms, transform 160ms var(--ease-out);
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--faint);
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    color: var(--faint);
+  }
+  .btn-main {
+    border-color: transparent;
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .btn-main:hover:not(:disabled) {
+    background: var(--soft);
+  }
+
+  .textlink {
+    text-decoration-line: underline;
+    text-decoration-color: var(--faint);
+    transition: text-decoration-color 160ms;
+  }
+  .textlink:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Content is always visible. Browsers with scroll timelines also get depth. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @supports (animation-timeline: view()) {
+    .settle {
+      transform-origin: 50% 100%;
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry calc(0% + 420px);
+    }
+    .chart-grow {
+      transform-origin: 50% 100%;
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 38%;
+    }
+  }
+}
+
+/* Opening: light passes across the headline, then the window comes up. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line {
+    animation: hero-line 1300ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .hero-window {
+    animation: hero-window 1400ms 120ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  @supports (animation-timeline: scroll()) {
+    .header-line {
+      animation: header-line linear both;
+      animation-timeline: scroll();
+      animation-range: 0 120px;
+    }
+  }
+}
+@keyframes hero-line {
+  /* The mask only exists while this runs */
+  from { mask: linear-gradient(100deg, #000 40%, #0003 60%) 100% 0 / 300% 100%; }
+  to { mask: linear-gradient(100deg, #000 40%, #0003 60%) 0 0 / 300% 100%; }
+}
+@keyframes hero-window {
+  from { transform: translateY(90px); opacity: 0.35; }
+}
+@keyframes header-line {
+  from { border-color: transparent; }
+}
+
+@keyframes settle {
+  from {
+    transform: perspective(1400px) rotateX(11deg) scale(0.95);
+  }
+  to {
+    transform: perspective(1400px) rotateX(0) scale(1);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0.12);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+@keyframes knock {
+  20% {
+    transform: translateX(-7px);
+  }
+  45% {
+    transform: translateX(5px);
+  }
+  70% {
+    transform: translateX(-2px);
+  }
+}
+.rl-knock {
+  animation: knock 320ms var(--ease-out);
+}
+
+/* Logo: the steps slide in against the leg once, then nudge on hover. */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-leg {
+    transform-origin: 50% 58px;
+    animation: logo-leg 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .logo-step {
+    animation: logo-step 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    transition: translate 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .logo-step:nth-child(2) { animation-delay: 160ms; }
+  .logo-step:nth-child(3) { animation-delay: 240ms; }
+  .logo-step:nth-child(4) { animation-delay: 320ms; }
+  a:hover > .logo .logo-step:nth-child(2) { translate: -2px 0; }
+  a:hover > .logo .logo-step:nth-child(3) { translate: -6px 0; transition-delay: 40ms; }
+  a:hover > .logo .logo-step:nth-child(4) { translate: -3px 0; transition-delay: 80ms; }
+}
+@keyframes logo-leg {
+  from { transform: scaleY(0); }
+}
+@keyframes logo-step {
+  from { opacity: 0; transform: translateX(-22px); }
+}
